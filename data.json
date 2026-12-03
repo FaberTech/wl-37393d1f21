@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 19:11:51 PT",
+ "updated_at": "2026-12-02 19:13:47 PT",
  "channel": "#unfilled-intervention",
  "jobs": [
   {
@@ -32,7 +32,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-02 20:11:51 PT",
+   "hours_as_of": "2026-12-02 20:13:47 PT",
    "scored_at": "2026-11-16 10:29:51 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -79,7 +79,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-02 20:11:51 PT",
+   "hours_as_of": "2026-12-02 20:13:47 PT",
    "scored_at": "2026-11-16 11:12:45 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -126,7 +126,7 @@
    "fill_total": 2,
    "fill": "0/2",
    "fill_pending": false,
-   "hours_as_of": "2026-12-02 20:11:51 PT",
+   "hours_as_of": "2026-12-02 20:13:47 PT",
    "scored_at": "2026-11-25 10:23:51 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -171,7 +171,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-02 20:11:51 PT",
+   "hours_as_of": "2026-12-02 20:13:47 PT",
    "scored_at": "2026-11-11 15:58:19 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -218,7 +218,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-02 20:11:51 PT",
+   "hours_as_of": "2026-12-02 20:13:47 PT",
    "scored_at": "2026-11-22 16:05:25 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -265,7 +265,7 @@
    "fill_total": 4,
    "fill": "0/4",
    "fill_pending": false,
-   "hours_as_of": "2026-12-02 20:11:51 PT",
+   "hours_as_of": "2026-12-02 20:13:47 PT",
    "scored_at": "2026-11-20 11:54:57 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -307,6 +307,6 @@
   "source": "metabase_funnel_batch",
   "groups": 577
  },
- "funnels_updated_at": "2026-12-02 19:11:50 PT",
- "fill_updated_at": "2026-12-02 19:11:50 PT"
+ "funnels_updated_at": "2026-12-02 19:13:46 PT",
+ "fill_updated_at": "2026-12-02 19:13:46 PT"
 }
