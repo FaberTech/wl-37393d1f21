@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04 12:58:00 PT",
+ "updated_at": "2026-12-04 12:59:17 PT",
  "channel": "#unfilled-intervention",
  "jobs": [
   {
@@ -32,7 +32,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-11-16 10:29:51 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -79,7 +79,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 11:13:19 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -126,7 +126,7 @@
    "fill_total": 2,
    "fill": "0/2",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-11-25 10:23:51 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -174,7 +174,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 08:59:00 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -218,7 +218,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-11-11 15:58:19 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -265,7 +265,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 11:13:19 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -308,7 +308,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 11:02:28 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -351,7 +351,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-11-22 16:05:25 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -398,7 +398,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 11:31:24 PT"
   },
   {
@@ -431,7 +431,7 @@
    "fill_total": 4,
    "fill": "0/4",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 10:52:33 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -474,7 +474,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 11:27:16 PT"
   },
   {
@@ -507,7 +507,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 10:02:28 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -550,7 +550,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 10:16:50 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -593,7 +593,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-04 13:58:00 PT",
+   "hours_as_of": "2026-12-04 13:59:17 PT",
    "scored_at": "2026-12-04 13:58:00 PT"
   }
  ],
@@ -625,7 +625,7 @@
   "source": "metabase_funnel_batch",
   "groups": 588
  },
- "funnels_updated_at": "2026-12-04 12:50:53 PT",
- "fill_updated_at": "2026-12-04 12:50:53 PT",
+ "funnels_updated_at": "2026-12-04 12:59:17 PT",
+ "fill_updated_at": "2026-12-04 12:59:17 PT",
  "updated": "2026-12-04 20:58:00 UTC"
 }
