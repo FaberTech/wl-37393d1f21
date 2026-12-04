@@ -290,7 +290,10 @@
   th.sortable { cursor:pointer; user-select:none; }
   th.sortable:hover { color:#5eead4; }
   th.sortable.sorted { color:#5eead4; }
-  th.sortable .sort-ind { display:inline-block; min-width:10px; margin-left:3px; font-size:9px; }
+  th.sortable .sort-ind { display:inline-block; min-width:12px; margin-left:4px; font-size:11px; color:#5b6680; opacity:.85; vertical-align:baseline; }
+  th.sortable:hover .sort-ind { color:#5eead4; opacity:1; }
+  th.sortable.sorted .sort-ind { color:#5eead4; font-size:13px; font-weight:900; opacity:1; text-shadow:0 0 6px rgba(94,234,212,.45); }
+  th.sortable[data-sort="rank"] .sort-ind { display:none; }
   /* Per-column filters (Haz 2026-11-12): dark navy + mint, under the header row */
   .filter-count { color:var(--muted); font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .filter-count.active { color:#5eead4; }
@@ -380,7 +383,7 @@
     </div>
     <div class="scroll"><table><thead>
       <tr id="sortHead">
-        <th class="sortable" data-sort="rank" title="Reset to Heat ranking">#<span class="sort-ind"></span></th><th class="sortable" data-sort="heat" title="Click to sort · click again to reverse">Heat<span class="sort-ind"></span></th><th class="sortable" data-sort="tier" title="Click to sort · click again to reverse">Tier / Status<span class="sort-ind"></span></th><th class="sortable" data-sort="rep" title="Click to sort · click again to reverse">Rep<span class="sort-ind"></span></th><th class="sortable" data-sort="source" title="Click to sort · click again to reverse">Source<span class="sort-ind"></span></th><th class="sortable" data-sort="request" title="Click to sort · click again to reverse">Request<span class="sort-ind"></span></th><th class="sortable" data-sort="timing" title="Click to sort · click again to reverse">Timing<span class="sort-ind"></span></th><th class="sortable" data-sort="starts" title="Click to sort · click again to reverse">Starts<span class="sort-ind"></span></th><th class="sortable" data-sort="value" title="Click to sort · click again to reverse">Value<span class="sort-ind"></span></th><th class="sortable" data-sort="funnel" title="Click to sort · click again to reverse">Funnel<span class="sort-ind"></span></th><th class="sortable" data-sort="fill" title="Click to sort · click again to reverse">Fill<span class="sort-ind"></span></th><th class="sortable" data-sort="intervention" title="Click to sort · click again to reverse">Intervention<span class="sort-ind"></span></th><th class="sortable" data-sort="posted" title="Click to sort · click again to reverse">Posted<span class="sort-ind"></span></th><th class="sortable" data-sort="company" title="Click to sort · click again to reverse">Company<span class="sort-ind"></span></th><th class="sortable" data-sort="city" title="Click to sort · click again to reverse">City<span class="sort-ind"></span></th><th class="sortable" data-sort="trade" title="Click to sort · click again to reverse">Trade<span class="sort-ind"></span></th><th class="sortable" data-sort="comments" title="Click to sort · click again to reverse">Comments<span class="sort-ind"></span></th>
+        <th class="sortable" data-sort="rank" title="Reset to Heat ranking">#<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="heat" title="Click to sort · click again to reverse">Heat<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="tier" title="Click to sort · click again to reverse">Tier / Status<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="rep" title="Click to sort · click again to reverse">Rep<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="source" title="Click to sort · click again to reverse">Source<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="request" title="Click to sort · click again to reverse">Request<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="timing" title="Click to sort · click again to reverse">Timing<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="starts" title="Click to sort · click again to reverse">Starts<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="value" title="Click to sort · click again to reverse">Value<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="funnel" title="Click to sort · click again to reverse">Funnel<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="fill" title="Click to sort · click again to reverse">Fill<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="intervention" title="Click to sort · click again to reverse">Intervention<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="posted" title="Click to sort · click again to reverse">Posted<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="company" title="Click to sort · click again to reverse">Company<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="city" title="Click to sort · click again to reverse">City<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="trade" title="Click to sort · click again to reverse">Trade<span class="sort-ind">⇅</span></th><th class="sortable" data-sort="comments" title="Click to sort · click again to reverse">Comments<span class="sort-ind">⇅</span></th>
       </tr>
     </thead><tbody id="list"></tbody></table></div>
   </section>
@@ -1437,7 +1440,7 @@ function updateSortHeaders(){
     const k=th.dataset.sort, on=!!(SORT_STATE && SORT_STATE.col===k);
     th.classList.toggle('sorted', on);
     th.setAttribute('aria-sort', on ? (SORT_STATE.dir==='asc'?'ascending':'descending') : 'none');
-    const ind=th.querySelector('.sort-ind'); if(ind) ind.textContent = on ? (SORT_STATE.dir==='asc'?'▲':'▼') : '';
+    const ind=th.querySelector('.sort-ind'); if(ind) ind.textContent = on ? (SORT_STATE.dir==='asc'?'▲':'▼') : (k==='rank'?'':'⇅');
   });
 }
 function initSortHeaders(){
@@ -1540,7 +1543,7 @@ function render(){
   updateFilterCount(rows.length, JOBS.length);
   updateSortHeaders();
   const _sortLbl = SORT_STATE
-    ? `sorted by ${((document.querySelector(`#sortHead th[data-sort="${SORT_STATE.col}"]`)||{}).textContent||SORT_STATE.col).replace(/[▲▼]/g,'').trim()} ${SORT_STATE.dir==='asc'?'▲':'▼'}`
+    ? `sorted by ${((document.querySelector(`#sortHead th[data-sort="${SORT_STATE.col}"]`)||{}).textContent||SORT_STATE.col).replace(/[▲▼⇅]/g,'').trim()} ${SORT_STATE.dir==='asc'?'▲':'▼'}`
     : 'ranked by Heat';
   document.getElementById('listHint').textContent = (_od
     ? `${_act} open · ${_od} past start date · ${_sortLbl} within each section`
