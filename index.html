@@ -286,6 +286,11 @@
   }
   tr.overdue-end td { padding:0; height:4px; background:transparent; border-bottom:none; }
 
+  /* Click-to-sort headers (Haz 2026-12-04): replaced the per-column filter row */
+  th.sortable { cursor:pointer; user-select:none; }
+  th.sortable:hover { color:#5eead4; }
+  th.sortable.sorted { color:#5eead4; }
+  th.sortable .sort-ind { display:inline-block; min-width:10px; margin-left:3px; font-size:9px; }
   /* Per-column filters (Haz 2026-11-12): dark navy + mint, under the header row */
   .filter-count { color:var(--muted); font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .filter-count.active { color:#5eead4; }
@@ -369,39 +374,13 @@
     <div class="section-h">
       <div class="hint" id="listHint">Ranked by Heat · past-start jobs in their own section at the bottom · Slack threads + editable team notes</div>
       <div class="filters">
-        <span class="filter-count" id="filterCount">showing — of —</span>
-        <button type="button" class="clear-filters" id="clearFilters" disabled>Clear filters</button>
+        <span class="filter-count" id="filterCount">— jobs</span>
+        <button type="button" class="clear-filters" id="resetSort" disabled title="Back to default Heat ranking">Reset sort</button>
       </div>
     </div>
     <div class="scroll"><table><thead>
-      <tr>
-        <th>#</th><th>Heat</th><th>Tier / Status</th><th>Rep</th><th>Source</th><th>Request</th><th>Timing</th><th>Starts</th><th>Value</th><th>Funnel</th><th>Fill</th><th>Intervention</th><th>Posted</th><th>Company</th>
-        <th>City</th><th>Trade</th><th>Comments</th>
-      </tr>
-      <tr class="col-filters" id="colFilters">
-        <th class="cf-skip"></th>
-        <th><div class="cf-stack">
-          <div class="cf-ms" data-key="heatBands" data-placeholder="All bands"></div>
-          <input class="cf-input" data-key="heatOp" placeholder=">60" aria-label="Heat number filter" autocomplete="off">
-        </div></th>
-        <th><div class="cf-stack">
-          <div class="cf-ms" data-key="tiers" data-placeholder="All tiers"></div>
-          <div class="cf-ms" data-key="statuses" data-placeholder="All statuses"></div>
-        </div></th>
-        <th><div class="cf-ms" data-key="reps" data-placeholder="All reps"></div></th>
-        <th><div class="cf-ms" data-key="sources" data-placeholder="All sources"></div></th>
-        <th><input class="cf-input" data-key="request" placeholder="contains…" aria-label="Request filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="timingOp" placeholder="e.g. <0" aria-label="Timing filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="starts" placeholder="Nov 12 or 11/1–11/12" aria-label="Starts date filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="valueOp" placeholder="e.g. >10000" aria-label="Value filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="funnel" placeholder="contains…" aria-label="Funnel filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="fillOp" placeholder=">0 or 0/1" aria-label="Fill filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="intervention" placeholder="contains…" aria-label="Intervention filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="posted" placeholder="Nov 12 or 11/1–11/12" aria-label="Posted date filter" autocomplete="off"></th>
-        <th><input class="cf-input" data-key="company" placeholder="contains…" aria-label="Company filter" autocomplete="off"></th>
-        <th><div class="cf-ms" data-key="cities" data-placeholder="All cities"></div></th>
-        <th><div class="cf-ms" data-key="trades" data-placeholder="All trades"></div></th>
-        <th><input class="cf-input" data-key="comments" placeholder="contains…" aria-label="Comments filter" autocomplete="off"></th>
+      <tr id="sortHead">
+        <th class="sortable" data-sort="rank" title="Reset to Heat ranking">#<span class="sort-ind"></span></th><th class="sortable" data-sort="heat" title="Click to sort · click again to reverse">Heat<span class="sort-ind"></span></th><th class="sortable" data-sort="tier" title="Click to sort · click again to reverse">Tier / Status<span class="sort-ind"></span></th><th class="sortable" data-sort="rep" title="Click to sort · click again to reverse">Rep<span class="sort-ind"></span></th><th class="sortable" data-sort="source" title="Click to sort · click again to reverse">Source<span class="sort-ind"></span></th><th class="sortable" data-sort="request" title="Click to sort · click again to reverse">Request<span class="sort-ind"></span></th><th class="sortable" data-sort="timing" title="Click to sort · click again to reverse">Timing<span class="sort-ind"></span></th><th class="sortable" data-sort="starts" title="Click to sort · click again to reverse">Starts<span class="sort-ind"></span></th><th class="sortable" data-sort="value" title="Click to sort · click again to reverse">Value<span class="sort-ind"></span></th><th class="sortable" data-sort="funnel" title="Click to sort · click again to reverse">Funnel<span class="sort-ind"></span></th><th class="sortable" data-sort="fill" title="Click to sort · click again to reverse">Fill<span class="sort-ind"></span></th><th class="sortable" data-sort="intervention" title="Click to sort · click again to reverse">Intervention<span class="sort-ind"></span></th><th class="sortable" data-sort="posted" title="Click to sort · click again to reverse">Posted<span class="sort-ind"></span></th><th class="sortable" data-sort="company" title="Click to sort · click again to reverse">Company<span class="sort-ind"></span></th><th class="sortable" data-sort="city" title="Click to sort · click again to reverse">City<span class="sort-ind"></span></th><th class="sortable" data-sort="trade" title="Click to sort · click again to reverse">Trade<span class="sort-ind"></span></th><th class="sortable" data-sort="comments" title="Click to sort · click again to reverse">Comments<span class="sort-ind"></span></th>
       </tr>
     </thead><tbody id="list"></tbody></table></div>
   </section>
@@ -1034,7 +1013,8 @@ function loadColFilters(){
   try{ return normalizeColFilters(JSON.parse(localStorage.getItem(COL_FILTER_KEY)||'{}')); }
   catch(_){ return emptyColFilters(); }
 }
-let COL_FILTERS=loadColFilters();
+let COL_FILTERS=emptyColFilters(); // filter row removed 2026-12-04 (click-to-sort headers); ignore any saved filters
+try{ localStorage.removeItem(COL_FILTER_KEY); }catch(_){}
 function filtersActive(f){
   f=f||COL_FILTERS;
   if(COL_FILTER_ARRAYS.some(k=>(f[k]||[]).length)) return true;
@@ -1328,11 +1308,11 @@ function clearColFilters(){
 function updateFilterCount(shown, total){
   const el=document.getElementById('filterCount');
   if(el){
-    el.textContent=`showing ${shown} of ${total}`;
-    el.classList.toggle('active', filtersActive() || shown!==total);
+    el.textContent=`${shown} job${shown===1?'':'s'}`;
+    el.classList.toggle('active', !!SORT_STATE);
   }
-  const btn=document.getElementById('clearFilters');
-  if(btn) btn.disabled=!filtersActive();
+  const btn=document.getElementById('resetSort');
+  if(btn) btn.disabled=!SORT_STATE;
 }
 function initColFilters(){
   document.querySelectorAll('#colFilters .cf-ms').forEach(host=>{
@@ -1388,16 +1368,92 @@ function initColFilters(){
   fillColFilterOptions();
   syncFilterInputsFromState();
 }
+// ---- Click-to-sort headers (Haz 2026-12-04) ----
+const SORT_KEY='wlSort_v1';
+// first-click direction per column: numbers high-first, Timing/Starts soonest-first, Posted newest-first, text A–Z
+const SORT_DEFAULT_DIR={heat:'desc',tier:'asc',rep:'asc',source:'asc',request:'desc',timing:'asc',starts:'asc',value:'desc',funnel:'desc',fill:'desc',intervention:'asc',posted:'desc',company:'asc',city:'asc',trade:'asc',comments:'asc'};
+function loadSort(){
+  try{ const s=JSON.parse(localStorage.getItem(SORT_KEY)||'null');
+    if(s && SORT_DEFAULT_DIR[s.col] && (s.dir==='asc'||s.dir==='desc')) return {col:s.col, dir:s.dir}; }catch(_){}
+  return null;
+}
+let SORT_STATE=loadSort();
+function saveSort(){ try{ if(SORT_STATE) localStorage.setItem(SORT_KEY, JSON.stringify(SORT_STATE)); else localStorage.removeItem(SORT_KEY); }catch(_){} }
+function _numOrNull(v){ if(v==null||v==='') return null; const n=Number(v); return Number.isFinite(n)?n:null; }
+function _txtOrNull(s){ s=String(s==null?'':s).replace(/\s+/g,' ').trim(); return (!s||s==='—'||s==='-')?null:s.toLowerCase(); }
+function sortValue(j, col){
+  switch(col){
+    case 'heat': return _numOrNull(j.heat);
+    case 'tier': { const t=String(j.tier??'').trim(); const n=/^\d+(\.\d+)?$/.test(t)?Number(t):null;
+      return n==null && !_txtOrNull(jobStatusLabel(j)) ? null : [n==null?1e9:n, (jobStatusLabel(j)||'').toLowerCase()]; }
+    case 'rep': { const r=_txtOrNull(formatRepName((j.sales||'').trim())); return r==='unknown'?null:r; }
+    case 'source': { try{ return _txtOrNull(sourceLabel(j).label); }catch(_){ return _txtOrNull(j.source); } }
+    case 'request': { const m=String(j.request_id||'').match(/\d+/); return m?Number(m[0]):null; }
+    case 'timing': { const h=jobLiveHours(j); return (h==null||!Number.isFinite(h))?null:h; }
+    case 'starts': { const d=jobStartDate(j); return d&&!Number.isNaN(d.getTime())?d.getTime():null; }
+    case 'value': { const raw=String(j.value||'').trim();
+      if(!raw||raw==='—'||!/[0-9]/.test(raw)||/^see\s*dash$/i.test(raw)) return null;
+      const n=Number(raw.replace(/[^0-9.]/g,'')); return Number.isFinite(n)?n:null; }
+    case 'funnel': { const m=String(j.funnel||'').match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)\s*\/\s*(\d[\d,]*)/);
+      return m?[Number(m[1].replace(/,/g,'')), Number(m[2].replace(/,/g,'')), Number(m[3].replace(/,/g,''))]:null; }
+    case 'fill': { const f=jobFillNums(j); return f&&Number.isFinite(f.f)?[f.f, f.t?f.f/f.t:0, f.t]:null; }
+    case 'intervention': return _txtOrNull(j.intervention);
+    case 'posted': { const d=parseVancouverWall(j.watchlist_posted_at||j.posted_at||j.time||''); return d&&!Number.isNaN(d.getTime())?d.getTime():null; }
+    case 'company': return _txtOrNull(j.company);
+    case 'city': return _txtOrNull(formatCity(j.market));
+    case 'trade': return _txtOrNull(j.trade);
+    case 'comments': return _txtOrNull(jobCommentsText(j));
+  }
+  return null;
+}
+function _cmpVal(a,b){
+  if(Array.isArray(a)){ for(let i=0;i<a.length;i++){ const c=_cmpVal(a[i],b[i]); if(c) return c; } return 0; }
+  if(typeof a==='number') return a-b;
+  return String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:'base'});
+}
+function heatCmp(a,b){
+  const ha=a.heat==null?-1:a.heat, hb=b.heat==null?-1:b.heat;
+  if(hb!==ha) return hb-ha;
+  const order={Immediate:0,Urgent:1,Act:2,Watch:3};
+  return (order[a.band]??9)-(order[b.band]??9);
+}
 function sortedFiltered(){
   let rows=JOBS.filter(jobPassesFilters);
+  const s=SORT_STATE;
   rows.sort((a,b)=>{
     if(PIN_UI && !!a.pinned!==!!b.pinned) return a.pinned?-1:1;  // pinned client rows always on top
-    const ha=a.heat==null?-1:a.heat, hb=b.heat==null?-1:b.heat;
-    if(hb!==ha) return hb-ha;
-    const order={Immediate:0,Urgent:1,Act:2,Watch:3};
-    return (order[a.band]??9)-(order[b.band]??9);
+    if(s){
+      const va=sortValue(a,s.col), vb=sortValue(b,s.col);
+      if(va==null && vb!=null) return 1;   // blanks always last
+      if(vb==null && va!=null) return -1;
+      if(va!=null && vb!=null){ const c=_cmpVal(va,vb); if(c) return s.dir==='asc'?c:-c; }
+    }
+    return heatCmp(a,b);
   });
-  return rows;
+  return rows;   // render() still splits past-start jobs into their own bottom section (sorted within)
+}
+function updateSortHeaders(){
+  document.querySelectorAll('#sortHead th.sortable').forEach(th=>{
+    const k=th.dataset.sort, on=!!(SORT_STATE && SORT_STATE.col===k);
+    th.classList.toggle('sorted', on);
+    th.setAttribute('aria-sort', on ? (SORT_STATE.dir==='asc'?'ascending':'descending') : 'none');
+    const ind=th.querySelector('.sort-ind'); if(ind) ind.textContent = on ? (SORT_STATE.dir==='asc'?'▲':'▼') : '';
+  });
+}
+function initSortHeaders(){
+  document.querySelectorAll('#sortHead th.sortable').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const k=th.dataset.sort;
+      if(k==='rank' || !SORT_DEFAULT_DIR[k]) SORT_STATE=null;
+      else if(SORT_STATE && SORT_STATE.col===k) SORT_STATE={col:k, dir:SORT_STATE.dir==='asc'?'desc':'asc'};
+      else SORT_STATE={col:k, dir:SORT_DEFAULT_DIR[k]};
+      saveSort(); render();
+    });
+  });
+  const rs=document.getElementById('resetSort');
+  if(rs) rs.addEventListener('click', ()=>{ SORT_STATE=null; saveSort(); render(); });
+  window.addEventListener('storage', ev=>{ if(ev.key===SORT_KEY){ SORT_STATE=loadSort(); render(); } });
+  updateSortHeaders();
 }
 function render(){
   const rows=sortedFiltered();
@@ -1461,7 +1517,7 @@ function render(){
         active.forEach((j,i)=>{
           if(np && i===0) parts.push(`<tr class="pin-head"><td colspan="17">📌 Pinned client · ${esc(names)} · ${np} job${np===1?'':'s'} · kept at the top and on the list even after they fill</td></tr>`);
           rank += 1;
-          parts.push(rowHtml(j, rank, rank<=15));
+          parts.push(rowHtml(j, rank, rank<=15 && (!SORT_STATE || SORT_STATE.col==='heat')));
           if(np && i===np-1 && (np<active.length || overdue.length)) parts.push(`<tr class="pin-end"><td colspan="17"></td></tr>`);
         });
         if(overdue.length){
@@ -1473,7 +1529,7 @@ function render(){
         }
         return parts.join('');
       })()
-    : `<tr><td colspan="17" class="empty">No jobs match these filters.</td></tr>`;
+    : `<tr><td colspan="17" class="empty">No jobs on the Watch list right now.</td></tr>`;
   wireCommentEditors(document.getElementById('list'));
   Object.keys(_drafts).forEach(rid=>{ const w=noteWrap(rid); const t=w&&w.querySelector('textarea.team-note');
     if(t){ t.value=_drafts[rid]; t.dispatchEvent(new Event('input')); } });
@@ -1482,9 +1538,13 @@ function render(){
   const _od = rows.filter(j=>isOverdue(j)).length;
   const _act = rows.length - _od;
   updateFilterCount(rows.length, JOBS.length);
-  document.getElementById('listHint').textContent = _od
-    ? `${_act} open · ${_od} past start date · ranked by Heat within each section`
-    : `${rows.length} jobs · ranked by Heat · top rows highlighted`;
+  updateSortHeaders();
+  const _sortLbl = SORT_STATE
+    ? `sorted by ${((document.querySelector(`#sortHead th[data-sort="${SORT_STATE.col}"]`)||{}).textContent||SORT_STATE.col).replace(/[▲▼]/g,'').trim()} ${SORT_STATE.dir==='asc'?'▲':'▼'}`
+    : 'ranked by Heat';
+  document.getElementById('listHint').textContent = (_od
+    ? `${_act} open · ${_od} past start date · ${_sortLbl} within each section`
+    : `${rows.length} jobs · ${_sortLbl}${SORT_STATE?'':' · top rows highlighted'}`) + ' · click a column header to sort';
   document.getElementById('subtitle').innerHTML = (()=>{
     const u = UPDATED || '—';
     const m = String(u).match(/^(\d{4}-\d{2}-\d{2})\s+(\d{1,2}:\d{2}(?::\d{2})?)\s*(.*)$/);
@@ -1535,6 +1595,7 @@ async function triggerRefresh({blocking=true}={}){
   await load(false);
 }
 initColFilters();
+initSortHeaders();
 document.getElementById('refreshBtn').onclick=()=>triggerRefresh({blocking:true});
 // Hard refresh / first visit: same full force pipeline as the corner button
 load(false).then(()=>triggerRefresh({blocking:true}));
