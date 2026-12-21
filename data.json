@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21 13:52:09 PT",
+ "updated_at": "2026-12-21 13:55:38 PT",
  "channel": "#unfilled-intervention",
  "jobs": [
   {
@@ -32,7 +32,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-12-21 13:06:15 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -76,7 +76,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-11-16 10:29:51 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -123,7 +123,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-12-10 12:24:55 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -170,7 +170,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-11-22 16:05:25 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -217,7 +217,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-12-10 12:59:25 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -263,7 +263,7 @@
    "fill_total": 12,
    "fill": "2/12",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-12-21 12:36:29 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -306,7 +306,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 13:52:09 PT",
+   "hours_as_of": "2026-12-21 13:55:37 PT",
    "scored_at": "2026-12-04 11:31:24 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -348,6 +348,6 @@
   "source": "metabase_funnel_batch",
   "groups": 671
  },
- "funnels_updated_at": "2026-12-21 13:52:09 PT",
- "fill_updated_at": "2026-12-21 13:52:09 PT"
+ "funnels_updated_at": "2026-12-21 13:52:12 PT",
+ "fill_updated_at": "2026-12-21 13:52:12 PT"
 }
