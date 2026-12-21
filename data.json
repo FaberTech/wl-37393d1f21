@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21 15:16:01 PT",
+ "updated_at": "2026-12-21 15:18:59 PT",
  "channel": "#unfilled-intervention",
  "jobs": [
   {
@@ -32,7 +32,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-12-21 13:06:15 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -76,7 +76,7 @@
    "fill_total": 3,
    "fill": "0/3",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-11-16 10:29:51 PT",
    "betadash_status": "Unfulfilled",
    "betadash_status_id": 6,
@@ -123,7 +123,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-12-10 12:24:55 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -170,7 +170,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-11-22 16:05:25 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -217,7 +217,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-12-10 12:59:25 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -263,7 +263,7 @@
    "fill_total": 12,
    "fill": "3/12",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-12-21 12:36:29 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -306,7 +306,7 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
+   "hours_as_of": "2026-12-21 15:18:59 PT",
    "scored_at": "2026-12-04 11:31:24 PT",
    "betadash_status": "Matched",
    "betadash_status_id": 2,
@@ -337,7 +337,7 @@
    "slots": "1",
    "why": "tier 3 · 1 slot · 15.2h",
    "intervention": "Protocol 1",
-   "flags": "",
+   "flags": "(urgent)",
    "slack": "#workers_cal",
    "funnel": "38 / 0 / 0",
    "replacement": false,
@@ -349,8 +349,11 @@
    "fill_total": 1,
    "fill": "0/1",
    "fill_pending": false,
-   "hours_as_of": "2026-12-21 15:16:01 PT",
-   "scored_at": "2026-12-21 15:15:59 PT"
+   "hours_as_of": "2026-12-21 15:18:59 PT",
+   "scored_at": "2026-12-21 15:18:59 PT",
+   "betadash_status": "Matched",
+   "betadash_status_id": 2,
+   "code_request_status_id": 2
   }
  ],
  "filter_rule": "open_only_v1",
@@ -383,5 +386,5 @@
  },
  "funnels_updated_at": "2026-12-21 15:16:00 PT",
  "fill_updated_at": "2026-12-21 15:16:00 PT",
- "updated": "2026-12-21 22:15:59 UTC"
+ "updated": "2026-12-21 22:18:59 UTC"
 }
